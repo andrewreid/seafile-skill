@@ -1,0 +1,7 @@
+interface:
+  display_name: "Seafile Library"
+  short_description: "Search, download, and upload via repo token"
+  default_prompt: "Use $seafile-skill to search a Seafile library, download an exact file path, or upload a local file with a repo token."
+
+policy:
+  allow_implicit_invocation: true
