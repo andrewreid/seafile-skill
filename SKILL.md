@@ -1,6 +1,8 @@
 ---
 name: seafile-skill
 description: Search, download, and upload files in a single Seafile library using a repo token. Use when an agent needs library-scoped filename or path search, exact-path downloads, or uploads into a Seafile library via the repo-token API.
+homepage: https://github.com/andrewreid/seafile-skill
+metadata: {"clawdbot":{"emoji":"🗂️","requires":{"bins":["curl","jq"],"env":["SEAFILE_BASE_URL","SEAFILE_REPO_TOKEN"]},"primaryEnv":"SEAFILE_REPO_TOKEN"}}
 compatibility: Requires curl, jq, a valid Seafile repo token, and network access to the target Seafile server.
 ---
 
@@ -22,20 +24,26 @@ For reusable shell patterns, see [references/command-patterns.md](references/com
 
 ## Prerequisites
 
-Make sure the environment has:
+Required:
 
 - `curl`
 - `jq`
 - Network access to the Seafile server
-- A repo token with access to the target library
+- `SEAFILE_BASE_URL`
+- `SEAFILE_REPO_TOKEN` with access to the target library
 
-Export these variables before running commands:
+Optional with defaults:
+
+- `SEAFILE_LIBRARY_ROOT`, which defaults to `/`
+- `SEAFILE_OUTPUT_DIR`, which is only needed when saving downloaded files locally
+
+Export the required variables before running commands. The optional variables below are shown with their recommended defaults:
 
 ```bash
 export SEAFILE_BASE_URL="https://seafile.example.com"
 export SEAFILE_REPO_TOKEN="<repo-token>"
-export SEAFILE_LIBRARY_ROOT="/"
-export SEAFILE_OUTPUT_DIR="$PWD/downloads"
+export SEAFILE_LIBRARY_ROOT="/"        # optional
+export SEAFILE_OUTPUT_DIR="$PWD/downloads"  # optional, used for downloads
 mkdir -p "$SEAFILE_OUTPUT_DIR"
 ```
 
@@ -136,6 +144,7 @@ When you need exact metadata for one known file path, consult the repo-token fil
 ## Download Workflow
 
 Downloads are exact-path only.
+`SEAFILE_OUTPUT_DIR` is optional overall and only matters if you want this skill to save the downloaded file to a local directory.
 
 ### 1. Request a one-time download link
 
